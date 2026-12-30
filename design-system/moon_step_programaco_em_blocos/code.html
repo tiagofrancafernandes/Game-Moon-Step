@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Moon Step — Tico</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            /** @type {import('tailwindcss').Config} */
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            success: '#00652C',
+                            'on-success': '#FFFFFF',
+                            'success-container': '#C4EDC6',
+                            'on-success-container': '#003916',
+                            warning: '#A73A00',
+                            'on-warning': '#FFFFFF',
+                            'warning-container': '#FFDBCE',
+                            'on-warning-container': '#5A1C00',
+                            'light-primary': '#004AC6',
+                            'light-on-primary': '#FFFFFF',
+                            'light-primary-container': '#2563EB',
+                            'light-on-primary-container': '#EEEFFF',
+                            'light-secondary': '#A73A00',
+                            'light-on-secondary': '#FFFFFF',
+                            'light-secondary-container': '#FD651E',
+                            'light-on-secondary-container': '#571A00',
+                            'light-tertiary': '#943700',
+                            'light-on-tertiary': '#FFFFFF',
+                            'light-tertiary-container': '#BC4800',
+                            'light-on-tertiary-container': '#FFEDE6',
+                            'light-error': '#BA1A1A',
+                            'light-on-error': '#FFFFFF',
+                            'light-error-container': '#FFDAD6',
+                            'light-on-error-container': '#93000A',
+                            'light-background': '#F7F9FF',
+                            'light-on-background': '#171C21',
+                            'light-surface': '#F7F9FF',
+                            'light-surface-dim': '#D6DAE1',
+                            'light-surface-bright': '#F7F9FF',
+                            'light-surface-container-lowest': '#FFFFFF',
+                            'light-surface-container-low': '#F0F4FB',
+                            'light-surface-container': '#EAEEF5',
+                            'light-surface-container-high': '#E4E8EF',
+                            'light-surface-container-highest': '#DFE3EA',
+                            'light-on-surface': '#171C21',
+                            'light-surface-variant': '#DFE1F4',
+                            'light-on-surface-variant': '#434655',
+                            'light-outline': '#737686',
+                            'light-outline-variant': '#C3C6D7',
+                            'light-inverse-surface': '#2C3136',
+                            'light-inverse-on-surface': '#EDF1F8',
+                            'light-inverse-primary': '#B4C5FF',
+                            'dark-primary': '#B4C5FF',
+                            'dark-on-primary': '#002A78',
+                            'dark-primary-container': '#2563EB',
+                            'dark-on-primary-container': '#EEEFFF',
+                            'dark-secondary': '#FFB599',
+                            'dark-on-secondary': '#5A1C00',
+                            'dark-secondary-container': '#F66018',
+                            'dark-on-secondary-container': '#320C00',
+                            'dark-tertiary': '#FFB596',
+                            'dark-on-tertiary': '#581E00',
+                            'dark-tertiary-container': '#BC4800',
+                            'dark-on-tertiary-container': '#FFEDE6',
+                            'dark-error': '#FFB4AB',
+                            'dark-on-error': '#690005',
+                            'dark-error-container': '#93000A',
+                            'dark-on-error-container': '#FFDAD6',
+                            'dark-background': '#0F1419',
+                            'dark-on-background': '#DFE3EA',
+                            'dark-surface': '#0F1419',
+                            'dark-surface-dim': '#0F1419',
+                            'dark-surface-bright': '#353A3F',
+                            'dark-surface-container-lowest': '#0A0F13',
+                            'dark-surface-container-low': '#171C21',
+                            'dark-surface-container': '#1B2025',
+                            'dark-surface-container-high': '#262A30',
+                            'dark-surface-container-highest': '#30353B',
+                            'dark-on-surface': '#DFE3EA',
+                            'dark-surface-variant': '#434655',
+                            'dark-on-surface-variant': '#C3C6D7',
+                            'dark-outline': '#8D90A0',
+                            'dark-outline-variant': '#434655',
+                            'dark-inverse-surface': '#DFE3EA',
+                            'dark-inverse-on-surface': '#2C3136',
+                            'dark-inverse-primary': '#0053DB',
+                        },
+                        borderRadius: {
+                            sm: '8px',
+                            DEFAULT: '16px',
+                            md: '20px',
+                            lg: '24px',
+                            xl: '32px',
+                            full: '9999px',
+                        },
+                        spacing: {
+                            'gutter-xs': '4px',
+                            'gutter-sm': '8px',
+                            'gutter-md': '16px',
+                            'gutter-lg': '24px',
+                            'gutter-xl': '32px',
+                            section: '48px',
+                            'page-margin': '24px',
+                        },
+                        fontFamily: {
+                            display: ['"Boogaloo"', 'sans-serif'],
+                            headline: ['"Boogaloo"', 'sans-serif'],
+                            title: ['"Capriola"', 'sans-serif'],
+                            body: ['"Capriola"', 'sans-serif'],
+                            label: ['"Capriola"', 'sans-serif'],
+                            mono: ['"Space Mono"', 'monospace'],
+                        },
+                        fontSize: {
+                            'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '0px', fontWeight: '400' }],
+                            'display-lg-mobile': [
+                                '32px',
+                                { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' },
+                            ],
+                            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+                            'headline-lg-mobile': [
+                                '28px',
+                                { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' },
+                            ],
+                            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+                            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+                            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+                            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+                            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+                            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+                        },
+                        transitionDuration: {
+                            'state-change': '150ms',
+                            'step-hop': '350ms',
+                            'surface-enter': '250ms',
+                        },
+                        transitionDelay: {
+                            'state-change': '0ms',
+                            'step-hop': '0ms',
+                            'surface-enter': '0ms',
+                        },
+                        transitionTimingFunction: {
+                            'state-change': 'ease-out',
+                            'step-hop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+                            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        },
+                    },
+                },
+            };
+            if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+        </script>
+        <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <style>
+            .material-symbols-outlined,
+            .material-symbols-rounded,
+            .material-symbols-sharp,
+            .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+            [hidden] {
+                display: none !important;
+            }
+
+            @keyframes tico-hop {
+                0%,
+                100% {
+                    transform: translateY(0) scale(1);
+                }
+                45% {
+                    transform: translateY(-14px) scale(1.08);
+                }
+            }
+            @keyframes tico-jump {
+                0%,
+                100% {
+                    transform: translateY(0) scale(1);
+                }
+                50% {
+                    transform: translateY(-26px) scale(1.16);
+                }
+            }
+            @keyframes tico-shake {
+                0%,
+                100% {
+                    transform: translateX(0);
+                }
+                20% {
+                    transform: translateX(-8px) rotate(-6deg);
+                }
+                40% {
+                    transform: translateX(8px) rotate(6deg);
+                }
+                60% {
+                    transform: translateX(-6px) rotate(-4deg);
+                }
+                80% {
+                    transform: translateX(6px) rotate(4deg);
+                }
+            }
+            @keyframes goal-float {
+                0%,
+                100% {
+                    transform: translateY(0) scale(1);
+                }
+                50% {
+                    transform: translateY(-5px) scale(1.05);
+                }
+            }
+            .animate-hop {
+                animation: tico-hop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+            .animate-jump {
+                animation: tico-jump 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+            .animate-shake {
+                animation: tico-shake 400ms ease-in-out;
+            }
+            .animate-goal {
+                animation: goal-float 2.4s ease-in-out infinite;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .animate-hop,
+                .animate-jump,
+                .animate-shake,
+                .animate-goal {
+                    animation: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body class="bg-light-surface text-light-on-surface font-body antialiased">
+        <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+            <!-- Top Header -->
+            <header
+                class="w-full max-w-[1280px] mx-auto px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"
+            >
+                <div class="flex items-center gap-gutter-md">
+                    <div
+                        class="w-12 h-12 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm"
+                    >
+                        <span
+                            class="material-symbols-outlined text-headline-md"
+                            style="font-variation-settings: &#39;FILL&#39; 1;"
+                            aria-hidden="true"
+                        >
+                            rocket_launch
+                        </span>
+                    </div>
+                    <div>
+                        <h1
+                            data-component-id="typography-display"
+                            data-component-type="typography"
+                            data-component-variant="display"
+                            data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg text-light-on-surface leading-none"
+                        >
+                            Moon Step
+                        </h1>
+                        <p
+                            id="brand-subtitle"
+                            data-component-id="typography-body"
+                            data-component-type="typography"
+                            data-component-variant="body"
+                            data-design-text-token="body-md"
+                            class="font-body text-body-md text-light-on-surface-variant"
+                        >
+                            Ajude o Tico a chegar ao foguete!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Controls: Language, Difficulty & Level Progression -->
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <!-- Language Switcher -->
+                    <div
+                        role="group"
+                        aria-label="Idioma / Language"
+                        class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-full border border-light-outline-variant"
+                    >
+                        <span
+                            class="material-symbols-outlined text-body-lg text-light-on-surface-variant pl-gutter-xs"
+                            aria-hidden="true"
+                        >
+                            translate
+                        </span>
+                        <button
+                            type="button"
+                            data-lang="pt"
+                            class="lang-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change"
+                        >
+                            PT
+                        </button>
+                        <button
+                            type="button"
+                            data-lang="en"
+                            class="lang-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-sm transition-colors duration-state-change"
+                        >
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Difficulty Selector -->
+                    <div
+                        role="group"
+                        aria-label="Dificuldade / Difficulty"
+                        class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-full border border-light-outline-variant"
+                    >
+                        <span
+                            class="material-symbols-outlined text-body-lg text-light-on-surface-variant pl-gutter-xs"
+                            aria-hidden="true"
+                        >
+                            tune
+                        </span>
+                        <button
+                            type="button"
+                            data-diff="easy"
+                            class="diff-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-sm transition-colors duration-state-change"
+                        >
+                            <span data-i18n="diffEasy">Fácil</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-diff="normal"
+                            class="diff-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change"
+                        >
+                            <span data-i18n="diffNormal">Normal</span>
+                        </button>
+                        <button
+                            type="button"
+                            data-diff="hard"
+                            class="diff-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-sm transition-colors duration-state-change"
+                        >
+                            <span data-i18n="diffHard">Desafio</span>
+                        </button>
+                    </div>
+
+                    <!-- Level Selector Chips (Locked until previous level is completed) -->
+                    <nav
+                        id="level-nav"
+                        aria-label="Níveis / Levels"
+                        class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-full border border-light-outline-variant"
+                    >
+                        <!-- Rendered by JS -->
+                    </nav>
+                </div>
+            </header>
+
+            <!-- Main Two-Column Workbench -->
+            <main
+                class="w-full max-w-[1280px] mx-auto px-gutter-lg pb-gutter-xl flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start"
+            >
+                <!-- Left Column: Rounded Game Board (7 cols ~58%) -->
+                <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+                    <article
+                        data-component-id="card-elevated"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        class="rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-lg shadow-sm border border-light-outline-variant flex flex-col gap-gutter-md"
+                    >
+                        <!-- Board Header & Status Banner -->
+                        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                            <div class="flex items-center gap-gutter-sm">
+                                <span
+                                    class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-md"
+                                    id="level-badge"
+                                >
+                                    <span data-design-text-token="label-md">Fase 1 • Primeiros Passos</span>
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-gutter-sm">
+                                <button
+                                    id="speed-toggle"
+                                    type="button"
+                                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-variant transition-colors duration-state-change"
+                                >
+                                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">speed</span>
+                                    <span
+                                        data-design-text-token="label-md"
+                                        class="font-label text-label-md"
+                                        id="speed-label"
+                                    >
+                                        Ritmo: Normal
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Banner -->
+                        <div
+                            id="status-banner"
+                            role="status"
+                            aria-live="polite"
+                            class="rounded-md px-gutter-md py-gutter-sm bg-light-surface-container-low text-light-on-surface flex items-center gap-gutter-sm border border-light-outline-variant transition-colors duration-state-change"
+                        >
+                            <span
+                                id="status-icon"
+                                class="material-symbols-outlined text-title-lg text-light-primary"
+                                style="font-variation-settings: &#39;FILL&#39; 1;"
+                                aria-hidden="true"
+                            >
+                                info
+                            </span>
+                            <p
+                                id="status-text"
+                                data-design-text-token="body-md"
+                                class="font-body text-body-md text-light-on-surface"
+                            >
+                                Clique nos blocos ao lado para montar o caminho e aperte Dar Play!
+                            </p>
+                        </div>
+
+                        <!-- 5x5 Rounded Grid -->
+                        <div
+                            class="bg-light-surface-container-low p-gutter-md rounded-lg border border-light-outline-variant"
+                        >
+                            <div
+                                id="game-grid"
+                                class="grid grid-cols-5 gap-gutter-sm max-w-[520px] mx-auto"
+                                role="grid"
+                                aria-label="Tabuleiro espacial 5 por 5"
+                            >
+                                <!-- Grid cells rendered by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Board Legend -->
+                        <div
+                            class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-xs text-light-on-surface-variant"
+                        >
+                            <div class="flex items-center gap-gutter-xs">
+                                <span class="w-4 h-4 rounded-sm bg-light-primary inline-block"></span>
+                                <span
+                                    data-i18n="legendTico"
+                                    data-design-text-token="label-sm"
+                                    class="font-label text-label-sm"
+                                >
+                                    Tico (Astronauta)
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-gutter-xs">
+                                <span class="w-4 h-4 rounded-sm bg-light-secondary-container inline-block"></span>
+                                <span
+                                    data-i18n="legendGoal"
+                                    data-design-text-token="label-sm"
+                                    class="font-label text-label-sm"
+                                >
+                                    Foguete (Objetivo)
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-gutter-xs">
+                                <span
+                                    class="w-4 h-4 rounded-sm bg-light-error-container border border-light-error inline-block"
+                                ></span>
+                                <span
+                                    data-i18n="legendObstacle"
+                                    data-design-text-token="label-sm"
+                                    class="font-label text-label-sm"
+                                >
+                                    Asteroide (Obstáculo)
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Right Column: Block Palette + Sequence Queue (5 cols ~42%) -->
+                <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+                    <!-- Block Palette Card -->
+                    <article
+                        data-component-id="card-elevated"
+                        data-component-type="card"
+                        data-component-variant="elevated"
+                        class="rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-lg shadow-sm border border-light-outline-variant flex flex-col gap-gutter-md"
+                    >
+                        <header class="flex items-center justify-between gap-gutter-sm">
+                            <div>
+                                <h2
+                                    data-i18n="paletteTitle"
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    1. Escolha os Blocos
+                                </h2>
+                                <p
+                                    data-i18n="paletteSubtitle"
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                >
+                                    Arraste para o caminho abaixo ou toque para adicionar
+                                </p>
+                            </div>
+                        </header>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-gutter-md">
+                            <button
+                                type="button"
+                                draggable="true"
+                                data-cmd="forward"
+                                class="cmd-add-btn group relative flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg rounded-lg bg-light-primary text-light-on-primary shadow-md hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change cursor-grab active:cursor-grabbing text-center"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-body-lg opacity-70 absolute top-gutter-sm right-gutter-sm"
+                                    aria-hidden="true"
+                                >
+                                    drag_indicator
+                                </span>
+                                <span
+                                    class="w-16 h-16 rounded-full bg-light-primary-container flex items-center justify-center shrink-0"
+                                >
+                                    <span class="material-symbols-outlined text-display-lg" aria-hidden="true">
+                                        arrow_upward
+                                    </span>
+                                </span>
+                                <span class="flex flex-col items-center">
+                                    <span
+                                        data-i18n="cmdForward"
+                                        data-design-text-token="title-md"
+                                        class="font-title text-title-md"
+                                    >
+                                        Avançar
+                                    </span>
+                                    <span
+                                        data-i18n="subForward"
+                                        data-design-text-token="label-sm"
+                                        class="font-label text-label-sm opacity-90"
+                                    >
+                                        1 casa
+                                    </span>
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                draggable="true"
+                                data-cmd="jump"
+                                class="cmd-add-btn group relative flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg rounded-lg bg-light-secondary text-light-on-secondary shadow-md hover:bg-light-tertiary-container active:scale-95 transition-transform duration-state-change ease-state-change cursor-grab active:cursor-grabbing text-center"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-body-lg opacity-70 absolute top-gutter-sm right-gutter-sm"
+                                    aria-hidden="true"
+                                >
+                                    drag_indicator
+                                </span>
+                                <span
+                                    class="w-16 h-16 rounded-full bg-light-tertiary-container flex items-center justify-center shrink-0"
+                                >
+                                    <span class="material-symbols-outlined text-display-lg" aria-hidden="true">
+                                        keyboard_double_arrow_up
+                                    </span>
+                                </span>
+                                <span class="flex flex-col items-center">
+                                    <span
+                                        data-i18n="cmdJump"
+                                        data-design-text-token="title-md"
+                                        class="font-title text-title-md"
+                                    >
+                                        Pular
+                                    </span>
+                                    <span
+                                        data-i18n="subJump"
+                                        data-design-text-token="label-sm"
+                                        class="font-label text-label-sm opacity-90"
+                                    >
+                                        2 casas
+                                    </span>
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                draggable="true"
+                                data-cmd="left"
+                                class="cmd-add-btn group relative flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant shadow-sm hover:bg-light-surface-variant active:scale-95 transition-transform duration-state-change ease-state-change cursor-grab active:cursor-grabbing text-center"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-body-lg text-light-on-surface-variant opacity-70 absolute top-gutter-sm right-gutter-sm"
+                                    aria-hidden="true"
+                                >
+                                    drag_indicator
+                                </span>
+                                <span
+                                    class="w-16 h-16 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
+                                >
+                                    <span class="material-symbols-outlined text-display-lg" aria-hidden="true">
+                                        turn_left
+                                    </span>
+                                </span>
+                                <span class="flex flex-col items-center">
+                                    <span
+                                        data-i18n="cmdLeft"
+                                        data-design-text-token="title-md"
+                                        class="font-title text-title-md"
+                                    >
+                                        Esquerda
+                                    </span>
+                                    <span
+                                        data-i18n="subTurn"
+                                        data-design-text-token="label-sm"
+                                        class="font-label text-label-sm text-light-on-surface-variant"
+                                    >
+                                        Girar
+                                    </span>
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                draggable="true"
+                                data-cmd="right"
+                                class="cmd-add-btn group relative flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant shadow-sm hover:bg-light-surface-variant active:scale-95 transition-transform duration-state-change ease-state-change cursor-grab active:cursor-grabbing text-center"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-body-lg text-light-on-surface-variant opacity-70 absolute top-gutter-sm right-gutter-sm"
+                                    aria-hidden="true"
+                                >
+                                    drag_indicator
+                                </span>
+                                <span
+                                    class="w-16 h-16 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"
+                                >
+                                    <span class="material-symbols-outlined text-display-lg" aria-hidden="true">
+                                        turn_right
+                                    </span>
+                                </span>
+                                <span class="flex flex-col items-center">
+                                    <span
+                                        data-i18n="cmdRight"
+                                        data-design-text-token="title-md"
+                                        class="font-title text-title-md"
+                                    >
+                                        Direita
+                                    </span>
+                                    <span
+                                        data-i18n="subTurn"
+                                        data-design-text-token="label-sm"
+                                        class="font-label text-label-sm text-light-on-surface-variant"
+                                    >
+                                        Girar
+                                    </span>
+                                </span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Sequence Queue Card ("Seu Caminho") -->
+                    <article
+                        data-component-id="card-action"
+                        data-component-type="card"
+                        data-component-variant="action"
+                        class="rounded-xl bg-light-surface-container-lowest text-light-on-surface p-gutter-lg shadow-sm border border-light-outline-variant flex flex-col gap-gutter-md"
+                    >
+                        <header class="flex items-center justify-between gap-gutter-sm">
+                            <div>
+                                <h2
+                                    data-i18n="queueTitle"
+                                    data-design-text-token="title-lg"
+                                    class="font-title text-title-lg text-light-on-surface"
+                                >
+                                    2. Seu Caminho
+                                </h2>
+                                <p
+                                    data-design-text-token="body-md"
+                                    class="font-body text-body-md text-light-on-surface-variant"
+                                    id="queue-count"
+                                >
+                                    0 de 12 blocos
+                                </p>
+                            </div>
+                            <button
+                                id="clear-btn"
+                                type="button"
+                                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change"
+                            >
+                                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">
+                                    delete_outline
+                                </span>
+                                <span
+                                    data-i18n="clearBtn"
+                                    data-design-text-token="label-md"
+                                    class="font-label text-label-md"
+                                >
+                                    Limpar
+                                </span>
+                            </button>
+                        </header>
+
+                        <!-- Sequence Slots (Drop Zone) -->
+                        <div
+                            id="sequence-list"
+                            class="min-h-[200px] p-gutter-md rounded-lg bg-light-surface-container-low border-2 border-dashed border-light-outline-variant flex flex-wrap content-start gap-gutter-sm transition-colors duration-state-change"
+                        >
+                            <!-- Blocks rendered by JS -->
+                        </div>
+
+                        <!-- Play / Reset Controls -->
+                        <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                            <button
+                                id="play-btn"
+                                data-component-id="button-with-icon"
+                                data-component-type="button"
+                                data-component-variant="with-icon"
+                                type="button"
+                                class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary shadow-md hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-headline-md"
+                                    style="font-variation-settings: &#39;FILL&#39; 1;"
+                                    aria-hidden="true"
+                                >
+                                    play_arrow
+                                </span>
+                                <span
+                                    data-design-text-token="label-lg"
+                                    class="font-label text-label-lg"
+                                    id="play-label"
+                                >
+                                    Dar Play
+                                </span>
+                            </button>
+
+                            <button
+                                id="reset-btn"
+                                data-component-id="button-icon"
+                                data-component-type="button"
+                                data-component-variant="icon"
+                                type="button"
+                                aria-label="Reiniciar posição do Tico"
+                                title="Reiniciar posição"
+                                class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-variant active:scale-95 transition-transform duration-state-change ease-state-change"
+                            >
+                                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+                            </button>
+                        </footer>
+                    </article>
+                </section>
+            </main>
+        </div>
+
+        <script>
+            (function () {
+                const DIRS = [
+                    { dx: 0, dy: -1, deg: 0 },
+                    { dx: 1, dy: 0, deg: 90 },
+                    { dx: 0, dy: 1, deg: 180 },
+                    { dx: -1, dy: 0, deg: 270 },
+                ];
+
+                const I18N = {
+                    pt: {
+                        brandSubtitle: 'Ajude o Tico a chegar ao foguete!',
+                        diffEasy: 'Fácil',
+                        diffNormal: 'Normal',
+                        diffHard: 'Desafio',
+                        levelLabel: 'Nível',
+                        speedNormal: 'Ritmo: Normal',
+                        speedSlow: 'Ritmo: Devagar',
+                        legendTico: 'Tico (Astronauta)',
+                        legendGoal: 'Foguete (Objetivo)',
+                        legendObstacle: 'Asteroide (Obstáculo)',
+                        paletteTitle: '1. Escolha os Blocos',
+                        paletteSubtitle: 'Arraste para o caminho abaixo ou toque para adicionar',
+                        cmdForward: 'Avançar',
+                        subForward: '1 casa',
+                        cmdJump: 'Pular',
+                        subJump: '2 casas',
+                        cmdLeft: 'Esquerda',
+                        cmdRight: 'Direita',
+                        subTurn: 'Girar',
+                        queueTitle: '2. Seu Caminho',
+                        queueCount: (n) => `${n} de 12 blocos`,
+                        clearBtn: 'Limpar',
+                        emptyQueue: 'Arraste ou toque nos blocos acima para montar o caminho!',
+                        playBtn: 'Dar Play',
+                        playingBtn: 'Andando...',
+                        msgIdle: 'Arraste os blocos para montar o caminho e aperte Dar Play!',
+                        msgRunning: 'Tico está seguindo os seus blocos...',
+                        msgOutOfBounds: 'Ops! O bloco levou o Tico para fora do tabuleiro. Tente girar antes!',
+                        msgObstacle: 'Ops! Tico bateu em um asteroide. Tente pular ou desviar!',
+                        msgWin: 'Incrível! Tico chegou ao foguete! Próximo nível desbloqueado!',
+                        msgWinFinal: 'Parabéns! Você completou todos os níveis do Moon Step!',
+                        msgShort: 'Quase lá! Tico parou antes do foguete. Adicione mais blocos!',
+                        msgLocked: 'Complete o nível anterior para desbloquear este!',
+                        levels: [
+                            'Nível 1 • Primeiros Passos',
+                            'Nível 2 • Pulo Espacial',
+                            'Nível 3 • Desvio de Asteroides',
+                        ],
+                    },
+                    en: {
+                        brandSubtitle: 'Help Tico reach the rocket!',
+                        diffEasy: 'Easy',
+                        diffNormal: 'Normal',
+                        diffHard: 'Hard',
+                        levelLabel: 'Level',
+                        speedNormal: 'Speed: Normal',
+                        speedSlow: 'Speed: Slow',
+                        legendTico: 'Tico (Astronaut)',
+                        legendGoal: 'Rocket (Goal)',
+                        legendObstacle: 'Asteroid (Obstacle)',
+                        paletteTitle: '1. Choose Blocks',
+                        paletteSubtitle: 'Drag to the path below or tap to add',
+                        cmdForward: 'Forward',
+                        subForward: '1 tile',
+                        cmdJump: 'Jump',
+                        subJump: '2 tiles',
+                        cmdLeft: 'Left',
+                        cmdRight: 'Right',
+                        subTurn: 'Turn',
+                        queueTitle: '2. Your Path',
+                        queueCount: (n) => `${n} of 12 blocks`,
+                        clearBtn: 'Clear',
+                        emptyQueue: 'Drag or tap the blocks above to build your path!',
+                        playBtn: 'Press Play',
+                        playingBtn: 'Moving...',
+                        msgIdle: 'Drag blocks to build the path and press Play!',
+                        msgRunning: 'Tico is following your blocks...',
+                        msgOutOfBounds: 'Oops! That block sent Tico off the board. Try turning first!',
+                        msgObstacle: 'Oops! Tico bumped into an asteroid. Try jumping or going around!',
+                        msgWin: 'Awesome! Tico reached the rocket! Next level unlocked!',
+                        msgWinFinal: 'Congratulations! You completed all Moon Step levels!',
+                        msgShort: 'Almost there! Tico stopped before the rocket. Add more blocks!',
+                        msgLocked: 'Complete the previous level to unlock this one!',
+                        levels: ['Level 1 • First Steps', 'Level 2 • Space Jump', 'Level 3 • Asteroid Dodge'],
+                    },
+                };
+
+                const CMD_ICONS = {
+                    forward: 'arrow_upward',
+                    jump: 'keyboard_double_arrow_up',
+                    left: 'turn_left',
+                    right: 'turn_right',
+                };
+
+                const LEVELS = [
+                    {
+                        start: { x: 0, y: 4, dir: 1 },
+                        goal: { x: 3, y: 2 },
+                        obstacles: {
+                            easy: [{ x: 2, y: 4 }],
+                            normal: [
+                                { x: 2, y: 4 },
+                                { x: 1, y: 2 },
+                                { x: 3, y: 3 },
+                            ],
+                            hard: [
+                                { x: 2, y: 4 },
+                                { x: 1, y: 2 },
+                                { x: 3, y: 3 },
+                                { x: 1, y: 0 },
+                                { x: 4, y: 2 },
+                            ],
+                        },
+                        starterQueue: ['forward', 'left', 'forward', 'forward', 'right', 'forward'],
+                    },
+                    {
+                        start: { x: 0, y: 3, dir: 1 },
+                        goal: { x: 4, y: 3 },
+                        obstacles: {
+                            easy: [{ x: 1, y: 3 }],
+                            normal: [
+                                { x: 1, y: 3 },
+                                { x: 3, y: 3 },
+                                { x: 2, y: 1 },
+                            ],
+                            hard: [
+                                { x: 1, y: 3 },
+                                { x: 3, y: 3 },
+                                { x: 2, y: 1 },
+                                { x: 2, y: 4 },
+                                { x: 4, y: 1 },
+                            ],
+                        },
+                        starterQueue: ['jump', 'jump'],
+                    },
+                    {
+                        start: { x: 0, y: 4, dir: 0 },
+                        goal: { x: 4, y: 0 },
+                        obstacles: {
+                            easy: [
+                                { x: 0, y: 2 },
+                                { x: 2, y: 3 },
+                            ],
+                            normal: [
+                                { x: 0, y: 2 },
+                                { x: 2, y: 3 },
+                                { x: 2, y: 1 },
+                                { x: 3, y: 0 },
+                            ],
+                            hard: [
+                                { x: 0, y: 2 },
+                                { x: 2, y: 3 },
+                                { x: 2, y: 1 },
+                                { x: 3, y: 0 },
+                                { x: 1, y: 0 },
+                                { x: 4, y: 2 },
+                            ],
+                        },
+                        starterQueue: ['forward', 'right', 'forward'],
+                    },
+                ];
+
+                let lang = 'pt';
+                let difficulty = 'normal';
+                let currentLevelIdx = 0;
+                let unlockedLevel = 0; // Levels > unlockedLevel remain locked until previous is completed
+                let queue = [...LEVELS[0].starterQueue];
+                let blockStates = [];
+                let tico = { ...LEVELS[0].start };
+                let isRunning = false;
+                let slowMode = false;
+                let animState = '';
+                let errorTile = null;
+
+                const gridEl = document.querySelector('#game-grid');
+                const seqEl = document.querySelector('#sequence-list');
+                const queueCountEl = document.querySelector('#queue-count');
+                const playBtn = document.querySelector('#play-btn');
+                const playLabel = document.querySelector('#play-label');
+                const resetBtn = document.querySelector('#reset-btn');
+                const clearBtn = document.querySelector('#clear-btn');
+                const speedToggle = document.querySelector('#speed-toggle');
+                const speedLabel = document.querySelector('#speed-label');
+                const levelBadge = document.querySelector('#level-badge');
+                const levelNav = document.querySelector('#level-nav');
+                const brandSubtitle = document.querySelector('#brand-subtitle');
+                const statusBanner = document.querySelector('#status-banner');
+                const statusIcon = document.querySelector('#status-icon');
+                const statusText = document.querySelector('#status-text');
+
+                function t(key) {
+                    return I18N[lang][key];
+                }
+
+                function getCmdLabel(cmd) {
+                    if (cmd === 'forward') return t('cmdForward');
+                    if (cmd === 'jump') return t('cmdJump');
+                    if (cmd === 'left') return t('cmdLeft');
+                    return t('cmdRight');
+                }
+
+                function applyLanguage() {
+                    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+                    brandSubtitle.textContent = t('brandSubtitle');
+                    speedLabel.textContent = slowMode ? t('speedSlow') : t('speedNormal');
+                    playLabel.textContent = isRunning ? t('playingBtn') : t('playBtn');
+                    levelBadge.querySelector('span').textContent = t('levels')[currentLevelIdx];
+
+                    document.querySelectorAll('[data-i18n]').forEach((el) => {
+                        const key = el.dataset.i18n;
+                        if (typeof I18N[lang][key] === 'string') {
+                            el.textContent = I18N[lang][key];
+                        }
+                    });
+
+                    document.querySelectorAll('.lang-btn').forEach((btn) => {
+                        const active = btn.dataset.lang === lang;
+                        btn.className = active
+                            ? 'lang-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+                            : 'lang-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-sm transition-colors duration-state-change';
+                    });
+
+                    renderLevels();
+                    renderQueue();
+                    if (!isRunning) {
+                        setBanner('info', t('msgIdle'));
+                    }
+                }
+
+                function renderLevels() {
+                    levelNav.innerHTML = '';
+                    LEVELS.forEach((_, idx) => {
+                        const isLocked = idx > unlockedLevel;
+                        const isActive = idx === currentLevelIdx;
+
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.setAttribute('data-component-id', 'chip-action');
+                        btn.setAttribute('data-component-type', 'chip');
+                        btn.setAttribute('data-component-variant', 'action');
+                        btn.disabled = isLocked;
+
+                        if (isLocked) {
+                            btn.className =
+                                'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant opacity-60 cursor-not-allowed';
+                            btn.title = t('msgLocked');
+                            btn.innerHTML = `<span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span><span data-design-text-token="label-sm" class="font-label text-label-sm">${t('levelLabel')} ${idx + 1}</span>`;
+                        } else if (isActive) {
+                            btn.className =
+                                'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change';
+                            btn.innerHTML = `<span data-design-text-token="label-sm" class="font-label text-label-sm">${t('levelLabel')} ${idx + 1}</span>`;
+                        } else {
+                            btn.className =
+                                'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change';
+                            btn.innerHTML = `<span data-design-text-token="label-sm" class="font-label text-label-sm">${t('levelLabel')} ${idx + 1}</span>`;
+                        }
+
+                        btn.addEventListener('click', () => {
+                            if (!isLocked) loadLevel(idx);
+                        });
+                        levelNav.appendChild(btn);
+                    });
+                }
+
+                function setBanner(type, message) {
+                    statusBanner.className =
+                        'rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm border transition-colors duration-state-change';
+                    if (type === 'success') {
+                        statusBanner.classList.add(
+                            'bg-success-container',
+                            'text-on-success-container',
+                            'border-success'
+                        );
+                        statusIcon.textContent = 'celebration';
+                        statusIcon.className = 'material-symbols-outlined text-title-lg text-success';
+                    } else if (type === 'error') {
+                        statusBanner.classList.add(
+                            'bg-light-error-container',
+                            'text-light-on-error-container',
+                            'border-light-error'
+                        );
+                        statusIcon.textContent = 'error';
+                        statusIcon.className = 'material-symbols-outlined text-title-lg text-light-error';
+                    } else if (type === 'running') {
+                        statusBanner.classList.add(
+                            'bg-light-surface-variant',
+                            'text-light-on-surface',
+                            'border-light-primary'
+                        );
+                        statusIcon.textContent = 'rocket_launch';
+                        statusIcon.className = 'material-symbols-outlined text-title-lg text-light-primary';
+                    } else {
+                        statusBanner.classList.add(
+                            'bg-light-surface-container-low',
+                            'text-light-on-surface',
+                            'border-light-outline-variant'
+                        );
+                        statusIcon.textContent = 'info';
+                        statusIcon.className = 'material-symbols-outlined text-title-lg text-light-primary';
+                    }
+                    statusText.textContent = message;
+                }
+
+                function ticoSvg(deg) {
+                    return `
+          <svg viewBox="0 0 64 64" class="w-12 h-12 transition-transform duration-step-hop ease-step-hop" style="transform: rotate(${deg}deg);" aria-hidden="true">
+            <path d="M32 2 L39 11 L25 11 Z" fill="#FD651E"/>
+            <circle cx="32" cy="36" r="21" fill="#FFFFFF" stroke="#004AC6" stroke-width="3"/>
+            <ellipse cx="24" cy="21" rx="5" ry="10" fill="#DFE1F4" stroke="#004AC6" stroke-width="2"/>
+            <ellipse cx="40" cy="21" rx="5" ry="10" fill="#DFE1F4" stroke="#004AC6" stroke-width="2"/>
+            <ellipse cx="24" cy="21" rx="2.5" ry="6" fill="#FFB599"/>
+            <ellipse cx="40" cy="21" rx="2.5" ry="6" fill="#FFB599"/>
+            <circle cx="32" cy="39" r="13" fill="#F7F9FF"/>
+            <circle cx="27" cy="37" r="2.5" fill="#171C21"/>
+            <circle cx="37" cy="37" r="2.5" fill="#171C21"/>
+            <ellipse cx="32" cy="41" rx="2.5" ry="1.8" fill="#FD651E"/>
+            <circle cx="23.5" cy="41" r="2.2" fill="#FFB599" opacity="0.8"/>
+            <circle cx="40.5" cy="41" r="2.2" fill="#FFB599" opacity="0.8"/>
+          </svg>
+        `;
+                }
+
+                function rocketSvg() {
+                    return `
+          <svg viewBox="0 0 64 64" class="w-11 h-11 animate-goal" aria-hidden="true">
+            <circle cx="32" cy="34" r="22" fill="#FFDBCE" opacity="0.7"/>
+            <!-- Fins -->
+            <path d="M22 38 L14 48 L24 46 Z" fill="#004AC6"/>
+            <path d="M42 38 L50 48 L40 46 Z" fill="#004AC6"/>
+            <!-- Rocket Body -->
+            <path d="M32 10 C40 18, 42 30, 40 44 L24 44 C22 30, 24 18, 32 10 Z" fill="#FD651E" stroke="#A73A00" stroke-width="2"/>
+            <!-- Window -->
+            <circle cx="32" cy="27" r="5" fill="#F7F9FF" stroke="#004AC6" stroke-width="2"/>
+            <!-- Flame -->
+            <path d="M27 45 L32 56 L37 45 Z" fill="#00652C"/>
+          </svg>
+        `;
+                }
+
+                function asteroidSvg() {
+                    return `
+          <svg viewBox="0 0 64 64" class="w-10 h-10" aria-hidden="true">
+            <path d="M18 22 C22 12, 42 10, 48 22 C55 30, 50 48, 36 52 C22 55, 10 44, 14 30 Z" fill="#C3C6D7" stroke="#434655" stroke-width="2.5"/>
+            <circle cx="26" cy="28" r="4.5" fill="#737686" opacity="0.6"/>
+            <circle cx="39" cy="37" r="6" fill="#737686" opacity="0.5"/>
+            <circle cx="27" cy="42" r="3" fill="#737686" opacity="0.6"/>
+          </svg>
+        `;
+                }
+
+                function getCurrentObstacles() {
+                    return LEVELS[currentLevelIdx].obstacles[difficulty];
+                }
+
+                function renderGrid() {
+                    const level = LEVELS[currentLevelIdx];
+                    const obstacles = getCurrentObstacles();
+                    gridEl.innerHTML = '';
+
+                    for (let y = 0; y < 5; y++) {
+                        for (let x = 0; x < 5; x++) {
+                            const isTico = tico.x === x && tico.y === y;
+                            const isGoal = level.goal.x === x && level.goal.y === y;
+                            const isObstacle = obstacles.some((o) => o.x === x && o.y === y);
+                            const isErrorTile = errorTile && errorTile.x === x && errorTile.y === y;
+
+                            const cell = document.createElement('div');
+                            cell.setAttribute('role', 'gridcell');
+                            cell.className =
+                                'aspect-square rounded-md flex items-center justify-center relative transition-colors duration-state-change';
+
+                            if (isErrorTile) {
+                                cell.classList.add('bg-light-error-container', 'border-2', 'border-light-error');
+                            } else if (isObstacle) {
+                                cell.classList.add(
+                                    'bg-light-surface-container-high',
+                                    'border',
+                                    'border-light-outline-variant'
+                                );
+                            } else if (isGoal) {
+                                cell.classList.add(
+                                    'bg-warning-container',
+                                    'border-2',
+                                    'border-light-secondary-container'
+                                );
+                            } else {
+                                cell.classList.add(
+                                    'bg-light-surface-container-lowest',
+                                    'border',
+                                    'border-light-outline-variant',
+                                    'shadow-sm'
+                                );
+                            }
+
+                            if (isGoal && !isTico) {
+                                cell.innerHTML = rocketSvg();
+                            } else if (isObstacle && !isTico) {
+                                cell.innerHTML = asteroidSvg();
+                            }
+
+                            if (isTico) {
+                                const ticoWrap = document.createElement('div');
+                                ticoWrap.className = 'flex items-center justify-center z-10';
+                                if (animState === 'hop') ticoWrap.classList.add('animate-hop');
+                                if (animState === 'jump') ticoWrap.classList.add('animate-jump');
+                                if (animState === 'shake') ticoWrap.classList.add('animate-shake');
+                                ticoWrap.innerHTML = ticoSvg(DIRS[tico.dir].deg);
+                                cell.appendChild(ticoWrap);
+                            }
+
+                            gridEl.appendChild(cell);
+                        }
+                    }
+                }
+
+                function renderQueue() {
+                    seqEl.innerHTML = '';
+                    queueCountEl.textContent = I18N[lang].queueCount(queue.length);
+
+                    if (queue.length === 0) {
+                        const empty = document.createElement('p');
+                        empty.className =
+                            'font-body text-body-md text-light-on-surface-variant m-auto text-center py-gutter-lg pointer-events-none';
+                        empty.textContent = t('emptyQueue');
+                        seqEl.appendChild(empty);
+                        playBtn.disabled = true;
+                        return;
+                    }
+
+                    playBtn.disabled = isRunning;
+
+                    queue.forEach((cmd, idx) => {
+                        const icon = CMD_ICONS[cmd];
+                        const label = getCmdLabel(cmd);
+                        const state = blockStates[idx] || 'idle';
+
+                        const chip = document.createElement('div');
+                        chip.setAttribute('data-component-id', 'chip-input');
+                        chip.setAttribute('data-component-type', 'chip');
+                        chip.setAttribute('data-component-variant', 'input');
+                        chip.setAttribute('draggable', isRunning ? 'false' : 'true');
+                        chip.dataset.index = String(idx);
+
+                        let stateClasses =
+                            'bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant shadow-sm';
+                        let statusBadge = '';
+
+                        if (state === 'active') {
+                            stateClasses =
+                                'bg-light-primary text-light-on-primary border-2 border-light-primary-container ring-4 ring-light-surface-variant scale-105 shadow-md';
+                        } else if (state === 'success') {
+                            stateClasses = 'bg-success text-on-success border-2 border-success shadow-sm';
+                            statusBadge =
+                                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>';
+                        } else if (state === 'error') {
+                            stateClasses =
+                                'bg-light-error text-light-on-error border-2 border-light-error shadow-md animate-shake';
+                            statusBadge =
+                                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>';
+                        }
+
+                        chip.className = `inline-flex items-center gap-gutter-sm pl-gutter-sm pr-gutter-xs py-gutter-sm rounded-md transition-transform duration-state-change ${isRunning ? '' : 'cursor-grab active:cursor-grabbing'} ${stateClasses}`;
+
+                        const numSpan = `<span class="font-mono text-mono-md opacity-75">${String(idx + 1).padStart(2, '0')}</span>`;
+                        const iconSpan = `<span class="material-symbols-outlined text-headline-md" aria-hidden="true">${icon}</span>`;
+                        const textSpan = `<span data-design-text-token="label-md" class="font-label text-label-md">${label}</span>`;
+
+                        chip.innerHTML = `${numSpan}${iconSpan}${textSpan}${statusBadge}`;
+
+                        if (!isRunning) {
+                            const rmBtn = document.createElement('button');
+                            rmBtn.type = 'button';
+                            rmBtn.setAttribute('aria-label', `${label}`);
+                            rmBtn.className =
+                                'inline-flex items-center justify-center w-7 h-7 rounded-full hover:bg-light-surface-container-high transition-colors';
+                            rmBtn.innerHTML =
+                                '<span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>';
+                            rmBtn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                queue.splice(idx, 1);
+                                blockStates = [];
+                                resetBoardOnly();
+                                renderQueue();
+                            });
+                            chip.appendChild(rmBtn);
+
+                            chip.addEventListener('dragstart', (e) => {
+                                e.dataTransfer.effectAllowed = 'move';
+                                e.dataTransfer.setData('text/plain', JSON.stringify({ source: 'queue', index: idx }));
+                                chip.classList.add('opacity-50');
+                            });
+
+                            chip.addEventListener('dragend', () => {
+                                chip.classList.remove('opacity-50');
+                            });
+
+                            chip.addEventListener('dragover', (e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                chip.classList.add('ring-2', 'ring-light-primary');
+                            });
+
+                            chip.addEventListener('dragleave', () => {
+                                chip.classList.remove('ring-2', 'ring-light-primary');
+                            });
+
+                            chip.addEventListener('drop', (e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                chip.classList.remove('ring-2', 'ring-light-primary');
+                                seqEl.classList.remove('bg-light-surface-variant', 'border-light-primary');
+                                handleDrop(e, idx);
+                            });
+                        }
+
+                        seqEl.appendChild(chip);
+                    });
+                }
+
+                function resetBoardOnly() {
+                    const level = LEVELS[currentLevelIdx];
+                    tico = { ...level.start };
+                    animState = '';
+                    errorTile = null;
+                    blockStates = queue.map(() => 'idle');
+                    setBanner('info', t('msgIdle'));
+                    renderGrid();
+                }
+
+                function loadLevel(idx) {
+                    if (isRunning || idx > unlockedLevel) return;
+                    currentLevelIdx = idx;
+                    const level = LEVELS[idx];
+                    queue = [...level.starterQueue];
+                    levelBadge.querySelector('span').textContent = t('levels')[idx];
+
+                    renderLevels();
+                    resetBoardOnly();
+                    renderQueue();
+                }
+
+                function sleep(ms) {
+                    return new Promise((resolve) => setTimeout(resolve, ms));
+                }
+
+                async function runSequence() {
+                    if (isRunning || queue.length === 0) return;
+                    isRunning = true;
+                    playBtn.disabled = true;
+                    playLabel.textContent = t('playingBtn');
+
+                    const level = LEVELS[currentLevelIdx];
+                    const obstacles = getCurrentObstacles();
+                    tico = { ...level.start };
+                    errorTile = null;
+                    animState = '';
+                    blockStates = queue.map(() => 'idle');
+                    setBanner('running', t('msgRunning'));
+                    renderGrid();
+                    renderQueue();
+
+                    const stepDelay = slowMode ? 900 : 520;
+                    let hitError = false;
+
+                    for (let i = 0; i < queue.length; i++) {
+                        blockStates[i] = 'active';
+                        renderQueue();
+                        await sleep(stepDelay * 0.45);
+
+                        const cmd = queue[i];
+                        if (cmd === 'left') {
+                            tico.dir = (tico.dir + 3) % 4;
+                            animState = '';
+                        } else if (cmd === 'right') {
+                            tico.dir = (tico.dir + 1) % 4;
+                            animState = '';
+                        } else if (cmd === 'forward' || cmd === 'jump') {
+                            const steps = cmd === 'jump' ? 2 : 1;
+                            const nx = tico.x + DIRS[tico.dir].dx * steps;
+                            const ny = tico.y + DIRS[tico.dir].dy * steps;
+
+                            const outOfBounds = nx < 0 || nx >= 5 || ny < 0 || ny >= 5;
+                            const hitObstacle = !outOfBounds && obstacles.some((o) => o.x === nx && o.y === ny);
+
+                            if (outOfBounds || hitObstacle) {
+                                blockStates[i] = 'error';
+                                animState = 'shake';
+                                errorTile = outOfBounds ? { x: tico.x, y: tico.y } : { x: nx, y: ny };
+                                hitError = true;
+                                renderGrid();
+                                renderQueue();
+                                setBanner('error', outOfBounds ? t('msgOutOfBounds') : t('msgObstacle'));
+                                break;
+                            } else {
+                                tico.x = nx;
+                                tico.y = ny;
+                                animState = cmd === 'jump' ? 'jump' : 'hop';
+                            }
+                        }
+
+                        blockStates[i] = 'success';
+                        renderGrid();
+                        renderQueue();
+                        await sleep(stepDelay * 0.55);
+                        animState = '';
+
+                        if (tico.x === level.goal.x && tico.y === level.goal.y) {
+                            if (currentLevelIdx === unlockedLevel && unlockedLevel < LEVELS.length - 1) {
+                                unlockedLevel += 1;
+                                renderLevels();
+                                setBanner('success', t('msgWin'));
+                            } else if (currentLevelIdx === LEVELS.length - 1) {
+                                setBanner('success', t('msgWinFinal'));
+                            } else {
+                                setBanner('success', t('msgWin'));
+                            }
+                            isRunning = false;
+                            playBtn.disabled = false;
+                            playLabel.textContent = t('playBtn');
+                            renderQueue();
+                            return;
+                        }
+                    }
+
+                    if (!hitError) {
+                        setBanner('info', t('msgShort'));
+                    }
+
+                    isRunning = false;
+                    playBtn.disabled = false;
+                    playLabel.textContent = t('playBtn');
+                    renderQueue();
+                }
+
+                function handleDrop(e, targetIdx) {
+                    if (isRunning) return;
+                    let payload;
+                    try {
+                        payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+                    } catch (err) {
+                        return;
+                    }
+                    if (!payload) return;
+
+                    if (payload.source === 'palette' && payload.cmd) {
+                        if (queue.length >= 12) return;
+                        if (typeof targetIdx === 'number') {
+                            queue.splice(targetIdx, 0, payload.cmd);
+                        } else {
+                            queue.push(payload.cmd);
+                        }
+                    } else if (payload.source === 'queue' && typeof payload.index === 'number') {
+                        const fromIdx = payload.index;
+                        if (fromIdx < 0 || fromIdx >= queue.length) return;
+                        const [moved] = queue.splice(fromIdx, 1);
+                        if (typeof targetIdx === 'number') {
+                            const insertAt = fromIdx < targetIdx ? targetIdx - 1 : targetIdx;
+                            queue.splice(insertAt, 0, moved);
+                        } else {
+                            queue.push(moved);
+                        }
+                    } else {
+                        return;
+                    }
+
+                    blockStates = queue.map(() => 'idle');
+                    resetBoardOnly();
+                    renderQueue();
+                }
+
+                // Event Listeners
+                document.querySelectorAll('.cmd-add-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (isRunning || queue.length >= 12) return;
+                        queue.push(btn.dataset.cmd);
+                        blockStates = queue.map(() => 'idle');
+                        resetBoardOnly();
+                        renderQueue();
+                    });
+
+                    btn.addEventListener('dragstart', (e) => {
+                        if (isRunning) {
+                            e.preventDefault();
+                            return;
+                        }
+                        e.dataTransfer.effectAllowed = 'copy';
+                        e.dataTransfer.setData(
+                            'text/plain',
+                            JSON.stringify({ source: 'palette', cmd: btn.dataset.cmd })
+                        );
+                        btn.classList.add('opacity-75', 'scale-95');
+                    });
+
+                    btn.addEventListener('dragend', () => {
+                        btn.classList.remove('opacity-75', 'scale-95');
+                    });
+                });
+
+                seqEl.addEventListener('dragover', (e) => {
+                    if (isRunning) return;
+                    e.preventDefault();
+                    seqEl.classList.add('bg-light-surface-variant', 'border-light-primary');
+                });
+
+                seqEl.addEventListener('dragleave', (e) => {
+                    if (!seqEl.contains(e.relatedTarget)) {
+                        seqEl.classList.remove('bg-light-surface-variant', 'border-light-primary');
+                    }
+                });
+
+                seqEl.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    seqEl.classList.remove('bg-light-surface-variant', 'border-light-primary');
+                    handleDrop(e, null);
+                });
+
+                document.querySelectorAll('.lang-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        lang = btn.dataset.lang;
+                        applyLanguage();
+                    });
+                });
+
+                document.querySelectorAll('.diff-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (isRunning) return;
+                        difficulty = btn.dataset.diff;
+                        document.querySelectorAll('.diff-btn').forEach((b) => {
+                            const active = b.dataset.diff === difficulty;
+                            b.className = active
+                                ? 'diff-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+                                : 'diff-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-sm transition-colors duration-state-change';
+                        });
+                        resetBoardOnly();
+                    });
+                });
+
+                playBtn.addEventListener('click', runSequence);
+
+                resetBtn.addEventListener('click', () => {
+                    if (isRunning) return;
+                    resetBoardOnly();
+                    renderQueue();
+                });
+
+                clearBtn.addEventListener('click', () => {
+                    if (isRunning) return;
+                    queue = [];
+                    blockStates = [];
+                    resetBoardOnly();
+                    renderQueue();
+                });
+
+                speedToggle.addEventListener('click', () => {
+                    slowMode = !slowMode;
+                    speedLabel.textContent = slowMode ? t('speedSlow') : t('speedNormal');
+                });
+
+                // Initial render
+                applyLanguage();
+                loadLevel(0);
+            })();
+        </script>
+    </body>
+</html>
