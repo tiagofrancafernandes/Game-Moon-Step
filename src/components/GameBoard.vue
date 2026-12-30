@@ -53,6 +53,10 @@ function isTicoHere(x: number, y: number): boolean {
 
 const ticoRotation = computed(() => DIR_DEGREES[props.ticoDir]);
 
+const ticoFacingStyle = computed(() => ({
+    transform: `rotate(${ticoRotation.value}deg)`,
+}));
+
 const ticoAnimClass = computed(() => {
     switch (props.ticoAnim) {
         case 'hop':
@@ -192,21 +196,34 @@ function tileBgClass(x: number, y: number): string {
                         },
                     ]"
                 >
-                    <!-- Directional pointer on badge rim -->
+                    <!-- Directional gaze cone + pointer on badge rim -->
                     <div
-                        class="pointer-events-none absolute inset-0 transition-transform duration-200"
+                        class="pointer-events-none absolute inset-0 transition-transform duration-200 ease-out"
                         :style="{ transform: `rotate(${ticoRotation}deg)` }"
                         aria-hidden="true"
                     >
-                        <iconify-icon
-                            icon="tabler:caret-up-filled"
-                            class="text-amber-300 drop-shadow-sm absolute -top-2.5 left-1/2 -translate-x-1/2 text-base sm:text-lg"
-                        ></iconify-icon>
+                        <!-- Soft 2D sight cone pointing to the next tile -->
+                        <div
+                            class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-8 opacity-55"
+                            style="
+                                clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+                                background: linear-gradient(to top, rgba(250, 204, 21, 0.75), rgba(250, 204, 21, 0));
+                            "
+                        ></div>
+                        <!-- Bold directional nose pill -->
+                        <div
+                            class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-amber-300 border-2 border-white shadow-sm flex items-center justify-center"
+                        >
+                            <iconify-icon
+                                icon="tabler:chevron-up"
+                                class="text-amber-950 text-sm font-bold"
+                            ></iconify-icon>
+                        </div>
                     </div>
 
                     <div
-                        class="flex items-center justify-center transition-transform duration-200"
-                        :style="!roverActive && ticoDir === 'left' ? { transform: 'scaleX(-1)' } : undefined"
+                        class="relative z-10 flex items-center justify-center transition-transform duration-200 ease-out"
+                        :style="ticoFacingStyle"
                     >
                         <iconify-icon
                             :icon="roverActive ? 'tabler:car-suv' : 'fluent-emoji-flat:astronaut'"
