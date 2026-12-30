@@ -103,7 +103,10 @@
     "play": {
         "levelBadge": "Level {id}",
         "paletteTitle": "Blocks",
-        "paletteHint": "Tap to add to your queue",
+        "paletteHint": "Tap or drag to the board",
+        "dropHere": "Drop here to add!",
+        "dropTooFar": "Drop closer to Tico or the last step!",
+        "removeStepHint": "Remove from step {step}",
         "queueTitle": "Your Path",
         "queueCount": "{count}/{max}",
         "emptyQueue": "Tap blocks to build Tico's path!",

@@ -103,7 +103,10 @@
     "play": {
         "levelBadge": "Fase {id}",
         "paletteTitle": "Blocos",
-        "paletteHint": "Toque para adicionar na fila",
+        "paletteHint": "Toque ou arraste para o tabuleiro",
+        "dropHere": "Solte aqui para adicionar!",
+        "dropTooFar": "Solte mais perto do Tico ou do último passo!",
+        "removeStepHint": "Remover a partir do passo {step}",
         "queueTitle": "Seu Caminho",
         "queueCount": "{count}/{max}",
         "emptyQueue": "Toque nos blocos para montar o caminho do Tico!",

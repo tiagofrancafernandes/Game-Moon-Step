@@ -1,17 +1,90 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { Direction, LevelDefinition, ObstacleDefinition, Position } from '@/engine/types';
+import type { Direction, LevelDefinition, ObstacleDefinition, PlannedTileMarker, Position } from '@/engine/types';
 import type { TicoAnim } from '@/stores/gameStore';
 import { DIR_DEGREES, posKey } from '@/engine/gameEngine';
+import { useI18n } from '@/i18n';
 
-const props = defineProps<{
-    level: LevelDefinition;
-    ticoPos: Position;
-    ticoDir: Direction;
-    ticoAnim: TicoAnim;
-    collectedStars: Position[];
-    roverActive: boolean;
+const props = withDefaults(
+    defineProps<{
+        level: LevelDefinition;
+        ticoPos: Position;
+        ticoDir: Direction;
+        ticoAnim: TicoAnim;
+        collectedStars: Position[];
+        roverActive: boolean;
+        plannedMarkers?: PlannedTileMarker[];
+        anchorPos?: Position | null;
+        validDropKeys?: string[];
+        isDragging?: boolean;
+        hoveredTileKey?: string | null;
+        interactiveMarkers?: boolean;
+    }>(),
+    {
+        plannedMarkers: () => [],
+        anchorPos: null,
+        validDropKeys: () => [],
+        isDragging: false,
+        hoveredTileKey: null,
+        interactiveMarkers: true,
+    }
+);
+
+const validDropSet = computed(() => new Set(props.validDropKeys));
+
+function isAnchorTile(x: number, y: number): boolean {
+    if (!props.anchorPos) return false;
+    return props.anchorPos.x === x && props.anchorPos.y === y;
+}
+
+function isValidDrop(key: string): boolean {
+    return validDropSet.value.has(key);
+}
+
+const emit = defineEmits<{
+    (e: 'remove-step', commandIndex: number): void;
 }>();
+
+const { t } = useI18n();
+
+const markersByTile = computed(() => {
+    const map = new Map<string, PlannedTileMarker[]>();
+    for (const marker of props.plannedMarkers) {
+        const key = `${marker.x},${marker.y}`;
+        const existing = map.get(key);
+        if (existing) {
+            existing.push(marker);
+        } else {
+            map.set(key, [marker]);
+        }
+    }
+    return map;
+});
+
+function getMarkers(x: number, y: number): PlannedTileMarker[] {
+    return markersByTile.value.get(`${x},${y}`) ?? [];
+}
+
+function getLatestMarker(x: number, y: number): PlannedTileMarker | undefined {
+    const list = getMarkers(x, y);
+    return list.length > 0 ? list[list.length - 1] : undefined;
+}
+
+function markerIcon(marker: PlannedTileMarker): string {
+    if (marker.action === 'jump') return 'tabler:chevrons-up';
+    if (marker.action === 'teleport') return 'tabler:sparkles';
+    if (marker.action === 'rover') return 'tabler:bolt';
+    switch (marker.dir) {
+        case 'up':
+            return 'tabler:arrow-up';
+        case 'right':
+            return 'tabler:arrow-right';
+        case 'down':
+            return 'tabler:arrow-down';
+        case 'left':
+            return 'tabler:arrow-left';
+    }
+}
 
 const collectedSet = computed(() => new Set(props.collectedStars.map(posKey)));
 
@@ -116,12 +189,53 @@ function tileBgClass(x: number, y: number): string {
             <div
                 v-for="cell in cells"
                 :key="cell.key"
+                :data-tile-key="cell.key"
                 :class="[
-                    'relative aspect-square rounded-2xl border-2 flex items-center justify-center transition-colors select-none',
+                    'relative aspect-square rounded-2xl border-2 flex items-center justify-center transition-all select-none',
                     tileBgClass(cell.x, cell.y),
+                    {
+                        'bg-slate-200/65 dark:bg-slate-700/45 border-dashed border-slate-400/80':
+                            getMarkers(cell.x, cell.y).length > 0 && !isDragging && !isValidDrop(cell.key),
+                        'ring-2 ring-slate-400/70':
+                            !isDragging &&
+                            isAnchorTile(cell.x, cell.y) &&
+                            plannedMarkers.length > 0 &&
+                            !isValidDrop(cell.key),
+                        'bg-slate-200/85 dark:bg-slate-600/55 border-dashed border-[var(--color-primary-container)] ring-2 ring-[var(--color-primary-container)]/50':
+                            isValidDrop(cell.key) && hoveredTileKey !== cell.key,
+                        'opacity-55': isDragging && !isValidDrop(cell.key),
+                        'ring-4 ring-[var(--color-primary-container)] border-[var(--color-primary-container)] scale-[1.05] z-20 bg-[var(--color-cyan-light)]/50':
+                            isDragging && hoveredTileKey === cell.key && isValidDrop(cell.key),
+                        'ring-4 ring-[var(--color-error)] border-[var(--color-error)] z-20':
+                            isDragging && hoveredTileKey === cell.key && !isValidDrop(cell.key),
+                    },
                 ]"
                 role="gridcell"
             >
+                <!-- Subtle drop target placeholder indicator (hover or drag) -->
+                <span
+                    v-if="isValidDrop(cell.key) && !isTicoHere(cell.x, cell.y)"
+                    class="pointer-events-none absolute inset-1.5 rounded-xl border-2 border-dashed border-[var(--color-primary-container)]/60 flex items-center justify-center z-10"
+                    aria-hidden="true"
+                >
+                    <iconify-icon
+                        icon="tabler:plus"
+                        class="text-lg sm:text-2xl text-[var(--color-primary-container)]/75"
+                    ></iconify-icon>
+                </span>
+                <!-- Neutral planned path marker (step # + direction arrow, click to remove) -->
+                <button
+                    v-if="getLatestMarker(cell.x, cell.y)"
+                    type="button"
+                    :disabled="!interactiveMarkers"
+                    :title="t('play.removeStepHint', { step: getLatestMarker(cell.x, cell.y)!.commandIndex + 1 })"
+                    :aria-label="t('play.removeStepHint', { step: getLatestMarker(cell.x, cell.y)!.commandIndex + 1 })"
+                    class="absolute top-1 right-1 z-20 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[var(--color-primary-container)] text-white shadow-sm border border-white/80 text-[10px] sm:text-[11px] font-bold font-mono leading-none hover:scale-110 hover:bg-[var(--color-error)] transition-transform disabled:hover:scale-100 disabled:hover:bg-[var(--color-primary-container)]"
+                    @click.stop="emit('remove-step', getLatestMarker(cell.x, cell.y)!.commandIndex)"
+                >
+                    <span>{{ getLatestMarker(cell.x, cell.y)!.commandIndex + 1 }}</span>
+                    <iconify-icon :icon="markerIcon(getLatestMarker(cell.x, cell.y)!)" class="text-xs"></iconify-icon>
+                </button>
                 <!-- Subtle start pad dot -->
                 <span
                     v-if="isStart(cell.x, cell.y) && !isTicoHere(cell.x, cell.y)"

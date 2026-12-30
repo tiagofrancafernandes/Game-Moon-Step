@@ -3,16 +3,7 @@ export type Direction = 'up' | 'right' | 'down' | 'left';
 export type MovementMode = 'absolute' | 'rotation';
 
 export type CommandType =
-    | 'up'
-    | 'right'
-    | 'down'
-    | 'left'
-    | 'forward'
-    | 'turnLeft'
-    | 'turnRight'
-    | 'jump'
-    | 'repeat2'
-    | 'repeat3';
+    'up' | 'right' | 'down' | 'left' | 'forward' | 'turnLeft' | 'turnRight' | 'jump' | 'repeat2' | 'repeat3';
 
 export type ObstacleType = 'asteroid' | 'crater' | 'alien' | 'cave';
 
@@ -85,4 +76,18 @@ export interface SimulationResult {
     errorCommandId: string | null;
     finalPos: Position;
     finalDir: Direction;
+}
+
+/**
+ * Neutral path marker used to visualize the planned route on the board
+ * without spoiling whether the run succeeds or fails.
+ */
+export interface PlannedTileMarker {
+    x: number;
+    y: number;
+    dir: Direction;
+    commandIndex: number;
+    commandId: string;
+    commandType: CommandType;
+    action: 'move' | 'turn' | 'jump' | 'rover' | 'teleport';
 }

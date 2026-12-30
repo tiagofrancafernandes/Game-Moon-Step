@@ -1,8 +1,16 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import { getAvailableCommands, simulateLevel } from '@/engine/gameEngine';
+import { computePlannedPath, getAvailableCommands, simulateLevel } from '@/engine/gameEngine';
 import { getLevelById } from '@/engine/levels';
-import type { CommandItem, CommandType, Direction, ErrorReason, LevelDefinition, Position } from '@/engine/types';
+import type {
+    CommandItem,
+    CommandType,
+    Direction,
+    ErrorReason,
+    LevelDefinition,
+    PlannedTileMarker,
+    Position,
+} from '@/engine/types';
 import { useProfileStore } from './profileStore';
 import { soundEngine } from '@/utils/soundEngine';
 
@@ -36,6 +44,39 @@ export const useGameStore = defineStore('game', () => {
     const availableCommands = computed<CommandType[]>(() => {
         if (!level.value) return [];
         return getAvailableCommands(level.value, profileStore.preferences.movementMode);
+    });
+
+    const plannedMarkers = computed<PlannedTileMarker[]>(() => {
+        if (!level.value || queue.value.length === 0) return [];
+        return computePlannedPath(level.value, queue.value, profileStore.preferences.movementMode);
+    });
+
+    const anchorPos = computed<Position>(() => {
+        if (plannedMarkers.value.length > 0) {
+            const last = plannedMarkers.value[plannedMarkers.value.length - 1];
+            return { x: last.x, y: last.y };
+        }
+        if (level.value) {
+            return { x: level.value.start.x, y: level.value.start.y };
+        }
+        return { x: 0, y: 0 };
+    });
+
+    const anchorDir = computed<Direction>(() => {
+        if (plannedMarkers.value.length > 0) {
+            return plannedMarkers.value[plannedMarkers.value.length - 1].dir;
+        }
+        return level.value?.start.dir ?? 'right';
+    });
+
+    const lastExecutableCommandType = computed<CommandType | null>(() => {
+        for (let i = queue.value.length - 1; i >= 0; i--) {
+            const t = queue.value[i].type;
+            if (t !== 'repeat2' && t !== 'repeat3') {
+                return t;
+            }
+        }
+        return null;
     });
 
     const stepDelayMs = computed(() => {
@@ -95,8 +136,9 @@ export const useGameStore = defineStore('game', () => {
     }
 
     function removeCommand(index: number) {
-        if (isPlaying.value) return;
-        queue.value.splice(index, 1);
+        if (isPlaying.value || index < 0 || index >= queue.value.length) return;
+        // Truncate from the removed step onward so the trail stays continuous
+        queue.value.splice(index);
         resetBoard(true);
         soundEngine.remove();
     }
@@ -231,6 +273,10 @@ export const useGameStore = defineStore('game', () => {
         currentLevelId,
         level,
         availableCommands,
+        plannedMarkers,
+        anchorPos,
+        anchorDir,
+        lastExecutableCommandType,
         queue,
         blockStatuses,
         activeCommandIndex,

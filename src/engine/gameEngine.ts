@@ -6,6 +6,7 @@ import type {
     LevelDefinition,
     MovementMode,
     ObstacleDefinition,
+    PlannedTileMarker,
     Position,
     SimulationResult,
     StepEvent,
@@ -528,4 +529,116 @@ export function simulateLevel(level: LevelDefinition, queue: CommandItem[], _mod
         finalPos: pos,
         finalDir: dir,
     };
+}
+
+/**
+ * Computes a neutral planned-path preview for displaying numbered direction
+ * markers on board tiles while the player builds their queue.
+ * Intentionally excludes win/error flags so Play remains the moment of discovery.
+ */
+export function computePlannedPath(
+    level: LevelDefinition,
+    queue: CommandItem[],
+    mode: MovementMode
+): PlannedTileMarker[] {
+    const result = simulateLevel(level, queue, mode);
+    const markers: PlannedTileMarker[] = [];
+
+    for (const step of result.steps) {
+        if (step.status === 'error') {
+            break;
+        }
+        markers.push({
+            x: step.to.x,
+            y: step.to.y,
+            dir: step.dir,
+            commandIndex: step.commandIndex,
+            commandId: step.commandId,
+            commandType: step.commandType,
+            action: step.action as PlannedTileMarker['action'],
+        });
+    }
+
+    return markers;
+}
+
+/**
+ * Computes the single exact landing/anchor tile for a given command block
+ * starting from `anchor` facing `anchorDir`.
+ * Returns `null` if the target falls outside the board (or if a repeat block
+ * has no preceding command).
+ */
+export function getExactDropTarget(
+    level: LevelDefinition,
+    anchor: Position,
+    anchorDir: Direction,
+    cmd: CommandType,
+    lastCommandType: CommandType | null = null
+): Position | null {
+    if (cmd === 'turnLeft' || cmd === 'turnRight') {
+        return { x: anchor.x, y: anchor.y };
+    }
+
+    if (cmd === 'repeat2' || cmd === 'repeat3') {
+        if (!lastCommandType) return null;
+        const times = cmd === 'repeat2' ? 2 : 3;
+        let pos: Position = { x: anchor.x, y: anchor.y };
+        let dir: Direction = anchorDir;
+
+        for (let i = 0; i < times; i++) {
+            const next = getExactDropTarget(level, pos, dir, lastCommandType, null);
+            if (!next) return null;
+            pos = next;
+            if (
+                lastCommandType === 'up' ||
+                lastCommandType === 'right' ||
+                lastCommandType === 'down' ||
+                lastCommandType === 'left'
+            ) {
+                dir = lastCommandType;
+            } else if (lastCommandType === 'turnLeft') {
+                dir = rotateLeft(dir);
+            } else if (lastCommandType === 'turnRight') {
+                dir = rotateRight(dir);
+            }
+        }
+        return pos;
+    }
+
+    if (cmd === 'up' || cmd === 'right' || cmd === 'down' || cmd === 'left') {
+        const vec = DIR_VECTORS[cmd];
+        const dest = { x: anchor.x + vec.x, y: anchor.y + vec.y };
+        return isInsideBoard(dest, level) ? dest : null;
+    }
+
+    if (cmd === 'forward') {
+        const vec = DIR_VECTORS[anchorDir];
+        const dest = { x: anchor.x + vec.x, y: anchor.y + vec.y };
+        return isInsideBoard(dest, level) ? dest : null;
+    }
+
+    if (cmd === 'jump') {
+        const vec = DIR_VECTORS[anchorDir];
+        const dest = { x: anchor.x + vec.x * 2, y: anchor.y + vec.y * 2 };
+        return isInsideBoard(dest, level) ? dest : null;
+    }
+
+    return null;
+}
+
+/**
+ * Checks whether dropping a command block on `tile` matches its exact target tile
+ * computed from `anchor` and `anchorDir`.
+ */
+export function isTileValidForDrop(
+    tile: Position,
+    anchor: Position,
+    anchorDir: Direction,
+    cmd: CommandType,
+    level: LevelDefinition,
+    lastCommandType: CommandType | null = null
+): boolean {
+    const target = getExactDropTarget(level, anchor, anchorDir, cmd, lastCommandType);
+    if (!target) return false;
+    return tile.x === target.x && tile.y === target.y;
 }

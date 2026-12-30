@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useGameStore } from '@/stores/gameStore';
 import { useProfileStore } from '@/stores/profileStore';
 import { useToastStore } from '@/stores/toastStore';
+import { useBlockDrag } from '@/composables/useBlockDrag';
+import { getExactDropTarget, isTileValidForDrop } from '@/engine/gameEngine';
+import { soundEngine } from '@/utils/soundEngine';
 import type { CommandType } from '@/engine/types';
 import { useI18n } from '@/i18n';
 import AppHeader from '@/components/AppHeader.vue';
@@ -91,6 +94,61 @@ function handleAdd(cmd: CommandType) {
     }
 }
 
+const hoveredCommand = ref<CommandType | null>(null);
+
+const blockDrag = useBlockDrag({
+    onAdd: handleAdd,
+    isDisabled: () => gameStore.isPlaying,
+    canDropOnTile: (tileKey, cmd) => {
+        if (!gameStore.level) return false;
+        const [x, y] = tileKey.split(',').map(Number);
+        return isTileValidForDrop(
+            { x, y },
+            gameStore.anchorPos,
+            gameStore.anchorDir,
+            cmd,
+            gameStore.level,
+            gameStore.lastExecutableCommandType
+        );
+    },
+    onRejectDrop: () => {
+        soundEngine.error();
+        toastStore.show(t('play.dropTooFar'), 'warning', 2200);
+    },
+});
+
+const previewCommand = computed<CommandType | null>(() => {
+    if (gameStore.isPlaying) return null;
+    return blockDrag.activeCommand.value ?? hoveredCommand.value;
+});
+
+const validDropKeys = computed<string[]>(() => {
+    const cmd = previewCommand.value;
+    const lvl = gameStore.level;
+    if (!cmd || !lvl) return [];
+    const target = getExactDropTarget(
+        lvl,
+        gameStore.anchorPos,
+        gameStore.anchorDir,
+        cmd,
+        gameStore.lastExecutableCommandType
+    );
+    return target ? [`${target.x},${target.y}`] : [];
+});
+
+const GHOST_ICONS: Record<CommandType, string> = {
+    up: 'tabler:arrow-up',
+    right: 'tabler:arrow-right',
+    down: 'tabler:arrow-down',
+    left: 'tabler:arrow-left',
+    forward: 'tabler:arrow-up',
+    turnLeft: 'tabler:corner-up-left',
+    turnRight: 'tabler:corner-up-right',
+    jump: 'tabler:chevrons-up',
+    repeat2: 'tabler:repeat',
+    repeat3: 'tabler:repeat',
+};
+
 function handleNext() {
     const nextId = gameStore.currentLevelId + 1;
     gameStore.victoryModalOpen = false;
@@ -161,6 +219,13 @@ function hasObstacleType(type: 'asteroid' | 'crater' | 'alien' | 'cave'): boolea
                         :tico-anim="gameStore.ticoAnim"
                         :collected-stars="gameStore.collectedStars"
                         :rover-active="gameStore.roverActive"
+                        :planned-markers="gameStore.plannedMarkers"
+                        :anchor-pos="gameStore.anchorPos"
+                        :valid-drop-keys="validDropKeys"
+                        :is-dragging="blockDrag.isDragging.value"
+                        :hovered-tile-key="blockDrag.hoveredTileKey.value"
+                        :interactive-markers="!gameStore.isPlaying"
+                        @remove-step="gameStore.removeCommand"
                     />
 
                     <!-- Compact Legend -->
@@ -215,6 +280,7 @@ function hasObstacleType(type: 'asteroid' | 'crater' | 'alien' | 'cave'): boolea
                         :max-blocks="gameStore.level.maxBlocks"
                         :statuses="gameStore.blockStatuses"
                         :disabled="gameStore.isPlaying"
+                        :drop-highlight="blockDrag.isDragging.value && blockDrag.isOverQueue.value"
                         @remove="gameStore.removeCommand"
                         @clear="gameStore.clearQueue"
                     />
@@ -264,10 +330,30 @@ function hasObstacleType(type: 'asteroid' | 'crater' | 'alien' | 'cave'): boolea
                         :commands="gameStore.availableCommands"
                         :disabled="gameStore.isPlaying"
                         @add="handleAdd"
+                        @drag-start="blockDrag.startDrag"
+                        @hover-start="hoveredCommand = $event"
+                        @hover-end="hoveredCommand = null"
                     />
                 </article>
             </section>
         </main>
+
+        <!-- Floating Ghost Block during Pointer Drag -->
+        <Teleport to="body">
+            <div
+                v-if="blockDrag.isDragging.value && blockDrag.activeCommand.value"
+                class="fixed z-[70] pointer-events-none -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center w-20 h-20 rounded-2xl bg-[var(--color-primary-container)] text-white border-2 border-white shadow-xl scale-105 opacity-95"
+                :style="{
+                    left: `${blockDrag.ghostPos.value.x}px`,
+                    top: `${blockDrag.ghostPos.value.y}px`,
+                }"
+            >
+                <iconify-icon :icon="GHOST_ICONS[blockDrag.activeCommand.value]" class="text-3xl"></iconify-icon>
+                <span class="text-[11px] font-bold leading-none mt-0.5">
+                    {{ t(`commands.${blockDrag.activeCommand.value}`) }}
+                </span>
+            </div>
+        </Teleport>
 
         <VictoryModal
             :open="gameStore.victoryModalOpen"

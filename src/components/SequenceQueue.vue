@@ -8,6 +8,7 @@ defineProps<{
     maxBlocks: number;
     statuses: Record<string, BlockStatus>;
     disabled?: boolean;
+    dropHighlight?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -68,7 +69,13 @@ function chipClasses(status: BlockStatus | undefined): string {
         </div>
 
         <div
-            class="min-h-[84px] lg:min-h-[140px] p-2.5 rounded-2xl bg-[var(--color-surface-low)] border-2 border-dashed border-[var(--color-outline-variant)] flex flex-wrap content-start gap-2 queue-scroll overflow-x-auto"
+            data-queue-drop="true"
+            :class="[
+                'min-h-[84px] lg:min-h-[140px] p-2.5 rounded-2xl bg-[var(--color-surface-low)] border-2 border-dashed flex flex-wrap content-start gap-2 queue-scroll overflow-x-auto transition-colors',
+                dropHighlight
+                    ? 'border-[var(--color-primary-container)] bg-[var(--color-cyan-light)]/35 ring-2 ring-[var(--color-primary-container)]/30'
+                    : 'border-[var(--color-outline-variant)]',
+            ]"
         >
             <div
                 v-if="queue.length === 0"

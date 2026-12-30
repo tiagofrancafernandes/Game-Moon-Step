@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { simulateLevel } from '../gameEngine';
+import { computePlannedPath, getExactDropTarget, isTileValidForDrop, simulateLevel } from '../gameEngine';
 import { getLevelById, LEVELS } from '../levels';
 import type { CommandItem, CommandType } from '../types';
 
@@ -129,6 +129,61 @@ describe('GameEngine core mechanics', () => {
         const ok = simulateLevel(lvl, makeQueue(['right', 'repeat2']), 'absolute');
         expect(ok.victory).toBe(true);
         expect(ok.starsCollected).toBe(1);
+    });
+});
+
+describe('computePlannedPath neutral preview', () => {
+    it('returns numbered tile markers in absolute mode without error flags', () => {
+        const lvl = getLevelById(1)!;
+        const markers = computePlannedPath(lvl, makeQueue(['right', 'right']), 'absolute');
+        expect(markers).toHaveLength(2);
+        expect(markers[0]).toMatchObject({ x: 1, y: 2, dir: 'right', commandIndex: 0 });
+        expect(markers[1]).toMatchObject({ x: 2, y: 2, dir: 'right', commandIndex: 1 });
+    });
+
+    it('stops silently before an obstacle or board edge', () => {
+        const lvl = getLevelById(4)!;
+        const markers = computePlannedPath(lvl, makeQueue(['up', 'right', 'up']), 'absolute');
+        expect(markers).toHaveLength(1);
+        expect(markers[0]).toMatchObject({ x: 0, y: 3, dir: 'up', commandIndex: 0 });
+    });
+
+    it('tracks turns and jumps in rotation mode', () => {
+        const lvl = getLevelById(7)!;
+        const markers = computePlannedPath(lvl, makeQueue(['forward', 'jump']), 'rotation');
+        expect(markers).toHaveLength(2);
+        expect(markers[0]).toMatchObject({ x: 1, y: 2, dir: 'right', action: 'move' });
+        expect(markers[1]).toMatchObject({ x: 3, y: 2, dir: 'right', action: 'jump' });
+    });
+});
+
+describe('getExactDropTarget & isTileValidForDrop', () => {
+    it('targets the exact directional tile for absolute commands', () => {
+        const lvl = getLevelById(4)!;
+        const anchor = { x: 2, y: 2 };
+        expect(getExactDropTarget(lvl, anchor, 'up', 'up')).toEqual({ x: 2, y: 1 });
+        expect(getExactDropTarget(lvl, anchor, 'up', 'down')).toEqual({ x: 2, y: 3 });
+        expect(getExactDropTarget(lvl, anchor, 'up', 'left')).toEqual({ x: 1, y: 2 });
+        expect(getExactDropTarget(lvl, anchor, 'up', 'right')).toEqual({ x: 3, y: 2 });
+        // Rejects wrong neighbor and accepts only exact tile
+        expect(isTileValidForDrop({ x: 3, y: 2 }, anchor, 'up', 'right', lvl)).toBe(true);
+        expect(isTileValidForDrop({ x: 2, y: 1 }, anchor, 'up', 'right', lvl)).toBe(false);
+    });
+
+    it('returns null when destination falls outside the board', () => {
+        const lvl = getLevelById(1)!;
+        expect(getExactDropTarget(lvl, { x: 0, y: 0 }, 'up', 'up')).toBeNull();
+        expect(isTileValidForDrop({ x: 0, y: 0 }, { x: 0, y: 0 }, 'up', 'up', lvl)).toBe(false);
+    });
+
+    it('targets forward, jump (2 ahead), turns (anchor), and repeat destination', () => {
+        const lvl = getLevelById(7)!;
+        expect(getExactDropTarget(lvl, { x: 1, y: 2 }, 'right', 'forward')).toEqual({ x: 2, y: 2 });
+        expect(getExactDropTarget(lvl, { x: 1, y: 2 }, 'right', 'jump')).toEqual({ x: 3, y: 2 });
+        expect(getExactDropTarget(lvl, { x: 1, y: 2 }, 'right', 'turnLeft')).toEqual({ x: 1, y: 2 });
+        expect(getExactDropTarget(lvl, { x: 1, y: 2 }, 'right', 'turnRight')).toEqual({ x: 1, y: 2 });
+        expect(getExactDropTarget(lvl, { x: 0, y: 2 }, 'right', 'repeat2', 'right')).toEqual({ x: 2, y: 2 });
+        expect(getExactDropTarget(lvl, { x: 0, y: 2 }, 'right', 'repeat2', null)).toBeNull();
     });
 });
 
