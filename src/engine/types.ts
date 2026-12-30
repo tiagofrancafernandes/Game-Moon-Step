@@ -3,7 +3,16 @@ export type Direction = 'up' | 'right' | 'down' | 'left';
 export type MovementMode = 'absolute' | 'rotation';
 
 export type CommandType =
-    'up' | 'right' | 'down' | 'left' | 'forward' | 'turnLeft' | 'turnRight' | 'jump' | 'repeat2' | 'repeat3';
+    | 'up'
+    | 'right'
+    | 'down'
+    | 'left'
+    | 'forward'
+    | 'turnLeft'
+    | 'turnRight'
+    | 'jump'
+    | 'repeat2'
+    | 'repeat3';
 
 export type ObstacleType = 'asteroid' | 'crater' | 'alien' | 'cave';
 
