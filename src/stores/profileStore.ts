@@ -116,6 +116,17 @@ function applyTheme(theme: ThemeMode) {
 function applyLang(locale: Locale) {
     if (typeof document === 'undefined') return;
     document.documentElement.lang = locale;
+    const isPt = locale === 'pt-BR';
+    document.title = isPt ? 'Moon Step — Tico na Lua' : 'Moon Step — Tico on the Moon';
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) {
+        desc.setAttribute(
+            'content',
+            isPt
+                ? 'Ajude o pequeno astronauta Tico a atravessar a Lua usando blocos visuais! Um puzzle educativo de lógica e programação (coding-lite) para crianças a partir de 5 anos.'
+                : 'Help the little astronaut Tico cross the Moon using visual command blocks! An educational coding-lite logic puzzle game for kids ages 5+.'
+        );
+    }
 }
 
 export const useProfileStore = defineStore('profiles', () => {

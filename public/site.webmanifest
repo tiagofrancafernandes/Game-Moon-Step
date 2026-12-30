@@ -1,0 +1,26 @@
+{
+    "name": "Moon Step — Tico on the Moon",
+    "short_name": "Moon Step",
+    "description": "Educational coding-lite logic puzzle game for kids ages 5+, starring the little astronaut Tico.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F7F9FF",
+    "theme_color": "#004AC6",
+    "icons": [
+        {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
