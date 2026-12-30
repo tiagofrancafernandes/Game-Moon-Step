@@ -184,7 +184,7 @@ function tileBgClass(x: number, y: number): string {
                 <div
                     v-if="isTicoHere(cell.x, cell.y)"
                     :class="[
-                        'relative z-10 w-[82%] h-[82%] rounded-full flex items-center justify-center border-2 border-white shadow-md transition-transform duration-200',
+                        'relative z-10 w-[86%] h-[86%] rounded-full flex items-center justify-center border-2 border-white shadow-md transition-transform duration-200',
                         ticoAnimClass,
                         {
                             'bg-[var(--color-primary-container)]': !roverActive,
@@ -192,15 +192,28 @@ function tileBgClass(x: number, y: number): string {
                         },
                     ]"
                 >
+                    <!-- Directional pointer on badge rim -->
                     <div
-                        class="flex items-center justify-center transition-transform duration-200"
+                        class="pointer-events-none absolute inset-0 transition-transform duration-200"
                         :style="{ transform: `rotate(${ticoRotation}deg)` }"
+                        aria-hidden="true"
                     >
                         <iconify-icon
-                            :icon="roverActive ? 'tabler:car-suv' : 'tabler:navigation-filled'"
+                            icon="tabler:caret-up-filled"
+                            class="text-amber-300 drop-shadow-sm absolute -top-2.5 left-1/2 -translate-x-1/2 text-base sm:text-lg"
+                        ></iconify-icon>
+                    </div>
+
+                    <div
+                        class="flex items-center justify-center transition-transform duration-200"
+                        :style="!roverActive && ticoDir === 'left' ? { transform: 'scaleX(-1)' } : undefined"
+                    >
+                        <iconify-icon
+                            :icon="roverActive ? 'tabler:car-suv' : 'fluent-emoji-flat:astronaut'"
                             :class="[
-                                'text-white drop-shadow-sm',
-                                level.cols >= 7 ? 'text-lg sm:text-2xl' : 'text-xl sm:text-3xl',
+                                'drop-shadow-sm',
+                                roverActive ? 'text-white' : '',
+                                level.cols >= 7 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl',
                             ]"
                         ></iconify-icon>
                     </div>
